@@ -67,11 +67,11 @@ class Params:
     expected_gates: int = 10
     min_gates_done: int = 6    # setelah >= ini gerbang terlewati dan tidak ada bola lagi -> fase KEMBALI
     finish_s: float = 1.5
-    tag_off: float = 0.14      # jarak pusat robot dari pusat box saat melewati sisi box
+    tag_off: float = 0.11      # jarak pusat robot dari pusat box saat melewati sisi box
     tag_half_width: float = 0.025   # setengah lebar box fisik (0.05 m)
     robot_half_width: float = 0.029 # setengah lebar robot sampai sisi luar roda
     tag_clearance: float = 0.03     # margin bebas tambahan dari collision box
-    tag_pass_ahead: float = 0.16    # jarak lewat sisi depan-belakang box sebelum lanjut stage
+    tag_pass_ahead: float = 0.14    # jarak lewat sisi depan-belakang box sebelum lanjut stage
     tag_excl: float = 0.20     # blob 'bola' dalam radius ini dari kotak biru/hijau = kotak, bukan bola
     tag_gate: float = 0.30     # deteksi kotak hanya diterima bila dekat posisi petanya
     home_tol: float = 0.03     # toleransi jarak saat berhenti di kotak start
@@ -87,15 +87,15 @@ class Params:
     cap_w_min: float = 0.30    # rad/s: putaran minimum saat menghadap (supaya roda tidak macet)
     cap_settle: float = 0.6    # detik diam sebelum ambil gambar (gambar tidak goyang / delay motor)
     cap_timeout: float = 8.0   # gagal menghadap sebegitu lama -> capture saja
-    path_look: float = 0.12    # jarak titik tuju di depan, sepanjang jalur hitam (fase pulang)
-    home_v_max: float = 0.05   # kecepatan maksimum pendekatan terakhir ke kotak start
+    path_look: float = 0.08    # jarak titik tuju di depan, sepanjang jalur hitam (fase pulang)
+    home_v_max: float = 0.04   # kecepatan maksimum pendekatan terakhir ke kotak start
     home_align_tol: float = 0.55 # bila bearing lebih besar, putar di tempat dulu
     home_w_min: float = 0.25   # kecepatan putar minimum saat menyelaraskan arah
     line_thr: int = 50         # piksel abu-abu < ini = garis hitam
     line_gate_acq: float = 0.17    # jarak maks titik gelap ke jalur peta saat pertama menemukan garis
     line_gate: float = 0.07        # setelah terkunci (garis tepi lapangan 13 cm dari jalur tidak ikut)
     line_gain: float = 0.3
-    path_end: float = 0.25     # sisa jalur < ini -> pendekatan akhir ke kotak biru (visual)
+    path_end: float = 0.15     # sisa jalur < ini -> pendekatan akhir ke kotak biru (visual)
     use_line_correction: bool = False  # jalur pulang default berbasis peta/pose, tanpa marka lantai
 
 
