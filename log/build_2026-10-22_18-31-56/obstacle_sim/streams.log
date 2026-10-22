@@ -1,0 +1,26 @@
+[1.859s] Invoking command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data
+[2.332s] running egg_info
+[2.360s] writing ../../../../build/obstacle_sim/obstacle_sim.egg-info/PKG-INFO
+[2.361s] writing dependency_links to ../../../../build/obstacle_sim/obstacle_sim.egg-info/dependency_links.txt
+[2.362s] writing entry points to ../../../../build/obstacle_sim/obstacle_sim.egg-info/entry_points.txt
+[2.362s] writing requirements to ../../../../build/obstacle_sim/obstacle_sim.egg-info/requires.txt
+[2.362s] writing top-level names to ../../../../build/obstacle_sim/obstacle_sim.egg-info/top_level.txt
+[2.417s] reading manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[2.420s] writing manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[2.420s] running build
+[2.420s] running build_py
+[2.420s] copying obstacle_sim/avoider_core.py -> /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim
+[2.421s] running install
+[2.430s] running install_lib
+[2.460s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_core.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[2.462s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_core.py to avoider_core.cpython-312.pyc
+[2.477s] running install_data
+[2.478s] running install_egg_info
+[2.518s] removing '/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info' (and everything under it)
+[2.518s] Copying ../../../../build/obstacle_sim/obstacle_sim.egg-info to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info
+[2.519s] running install_scripts
+[2.731s] Installing avoider_node script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[2.731s] Installing field_markers script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[2.731s] Installing reset_robot script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[2.732s] writing list of installed files to '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log'
+[2.823s] Invoked command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data

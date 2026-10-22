@@ -1,0 +1,5 @@
+[console_scripts]
+avoider_node = obstacle_sim.avoider_node:main
+field_markers = obstacle_sim.field_markers:main
+gazebo_truth_tf = obstacle_sim.gazebo_truth_tf:main
+reset_robot = obstacle_sim.reset_robot:main

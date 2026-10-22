@@ -1,0 +1,19 @@
+[0.508s] Invoking command in '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build --no-deps symlink_data
+[0.706s] running develop
+[0.820s] running egg_info
+[0.831s] writing obstacle_sim.egg-info/PKG-INFO
+[0.832s] writing dependency_links to obstacle_sim.egg-info/dependency_links.txt
+[0.832s] writing entry points to obstacle_sim.egg-info/entry_points.txt
+[0.832s] writing requirements to obstacle_sim.egg-info/requires.txt
+[0.832s] writing top-level names to obstacle_sim.egg-info/top_level.txt
+[0.854s] reading manifest file 'obstacle_sim.egg-info/SOURCES.txt'
+[0.854s] writing manifest file 'obstacle_sim.egg-info/SOURCES.txt'
+[0.866s] running build_ext
+[0.866s] Creating /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle-sim.egg-link (link to .)
+[0.866s] Installing avoider_node script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.866s] Installing field_markers script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.866s] Installing reset_robot script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.867s] 
+[0.867s] Installed /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim
+[0.867s] running symlink_data
+[0.888s] Invoked command in '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build --no-deps symlink_data

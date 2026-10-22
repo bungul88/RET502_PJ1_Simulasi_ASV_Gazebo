@@ -1,0 +1,1 @@
+/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim/launch/sim.launch.py

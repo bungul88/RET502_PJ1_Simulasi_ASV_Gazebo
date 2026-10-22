@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: obstacle-sim
+Version: 0.1.0
+Summary: Simulasi robot penghindar rintangan berkamera (Gazebo Harmonic + RViz2)
+Maintainer: Akbar
+Maintainer-email: iqvipip123@gmail.com
+License: MIT

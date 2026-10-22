@@ -1,0 +1,59 @@
+running egg_info
+creating ../../build/obstacle_sim/obstacle_sim.egg-info
+writing ../../build/obstacle_sim/obstacle_sim.egg-info/PKG-INFO
+writing dependency_links to ../../build/obstacle_sim/obstacle_sim.egg-info/dependency_links.txt
+writing entry points to ../../build/obstacle_sim/obstacle_sim.egg-info/entry_points.txt
+writing requirements to ../../build/obstacle_sim/obstacle_sim.egg-info/requires.txt
+writing top-level names to ../../build/obstacle_sim/obstacle_sim.egg-info/top_level.txt
+writing manifest file '../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+reading manifest file '../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+writing manifest file '../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/prhayogo/ros2_ws/build/obstacle_sim/build
+creating /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib
+creating /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/__init__.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/avoider_node.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/avoider_core.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/reset_robot.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/field_markers.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+copying obstacle_sim/field_layout.py -> /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim
+running install
+running install_lib
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/__init__.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_node.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_core.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/reset_robot.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/field_markers.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+copying /home/prhayogo/ros2_ws/build/obstacle_sim/build/lib/obstacle_sim/field_layout.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_node.py to avoider_node.cpython-312.pyc
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_core.py to avoider_core.cpython-312.pyc
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/reset_robot.py to reset_robot.cpython-312.pyc
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/field_markers.py to field_markers.cpython-312.pyc
+byte-compiling /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/field_layout.py to field_layout.cpython-312.pyc
+running install_data
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/ament_index
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/ament_index/resource_index
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/ament_index/resource_index/packages
+copying resource/obstacle_sim -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/ament_index/resource_index/packages
+copying package.xml -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/launch
+copying launch/sim.launch.py -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/launch
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/urdf
+copying urdf/robot_kotak.urdf -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/urdf
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/worlds
+copying worlds/lapangan.sdf -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/worlds
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/rviz
+copying rviz/sim.rviz -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/rviz
+creating /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/config
+copying config/bridge.yaml -> /home/prhayogo/ros2_ws/install/obstacle_sim/share/obstacle_sim/config
+running install_egg_info
+Copying ../../build/obstacle_sim/obstacle_sim.egg-info to /home/prhayogo/ros2_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info
+running install_scripts
+Installing avoider_node script to /home/prhayogo/ros2_ws/install/obstacle_sim/lib/obstacle_sim
+Installing field_markers script to /home/prhayogo/ros2_ws/install/obstacle_sim/lib/obstacle_sim
+Installing reset_robot script to /home/prhayogo/ros2_ws/install/obstacle_sim/lib/obstacle_sim
+writing list of installed files to '/home/prhayogo/ros2_ws/build/obstacle_sim/install.log'

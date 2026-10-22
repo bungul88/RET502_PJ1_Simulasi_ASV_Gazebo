@@ -1,0 +1,17 @@
+running develop
+running egg_info
+writing obstacle_sim.egg-info/PKG-INFO
+writing dependency_links to obstacle_sim.egg-info/dependency_links.txt
+writing entry points to obstacle_sim.egg-info/entry_points.txt
+writing requirements to obstacle_sim.egg-info/requires.txt
+writing top-level names to obstacle_sim.egg-info/top_level.txt
+reading manifest file 'obstacle_sim.egg-info/SOURCES.txt'
+writing manifest file 'obstacle_sim.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle-sim.egg-link (link to .)
+Installing avoider_node script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+Installing field_markers script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+Installing reset_robot script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+
+Installed /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim
+running symlink_data

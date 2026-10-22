@@ -1,0 +1,47 @@
+[0.684s] Invoking command in '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build
+[0.871s] running develop
+[0.986s] Removing /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle-sim.egg-link (link to .)
+[1.010s] Invoked command in '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build
+[1.010s] Invoking command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data --force
+[1.171s] running egg_info
+[1.182s] writing ../../../../build/obstacle_sim/obstacle_sim.egg-info/PKG-INFO
+[1.182s] writing dependency_links to ../../../../build/obstacle_sim/obstacle_sim.egg-info/dependency_links.txt
+[1.182s] writing entry points to ../../../../build/obstacle_sim/obstacle_sim.egg-info/entry_points.txt
+[1.182s] writing requirements to ../../../../build/obstacle_sim/obstacle_sim.egg-info/requires.txt
+[1.182s] writing top-level names to ../../../../build/obstacle_sim/obstacle_sim.egg-info/top_level.txt
+[1.205s] reading manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[1.205s] writing manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[1.206s] running build
+[1.206s] running build_py
+[1.206s] copying obstacle_sim/avoider_core.py -> /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim
+[1.206s] running install
+[1.210s] running install_lib
+[1.221s] creating /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.221s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/field_markers.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.221s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/reset_robot.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.221s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_core.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.221s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/field_layout.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.222s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_node.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.222s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/__init__.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[1.222s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/field_markers.py to field_markers.cpython-312.pyc
+[1.223s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/reset_robot.py to reset_robot.cpython-312.pyc
+[1.223s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_core.py to avoider_core.cpython-312.pyc
+[1.228s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/field_layout.py to field_layout.cpython-312.pyc
+[1.230s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_node.py to avoider_node.cpython-312.pyc
+[1.231s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/__init__.py to __init__.cpython-312.pyc
+[1.231s] running install_data
+[1.231s] copying resource/obstacle_sim -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/ament_index/resource_index/packages
+[1.232s] copying package.xml -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim
+[1.232s] copying launch/sim.launch.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim/launch
+[1.232s] copying urdf/robot_kotak.urdf -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim/urdf
+[1.232s] copying worlds/lapangan.sdf -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim/worlds
+[1.233s] copying rviz/sim.rviz -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim/rviz
+[1.233s] copying config/bridge.yaml -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/share/obstacle_sim/config
+[1.233s] running install_egg_info
+[1.245s] Copying ../../../../build/obstacle_sim/obstacle_sim.egg-info to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info
+[1.246s] running install_scripts
+[1.321s] Installing avoider_node script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[1.321s] Installing field_markers script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[1.321s] Installing reset_robot script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[1.321s] writing list of installed files to '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log'
+[1.339s] Invoked command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data --force

@@ -1,0 +1,27 @@
+[0.513s] Invoking command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data
+[0.676s] running egg_info
+[0.687s] writing ../../../../build/obstacle_sim/obstacle_sim.egg-info/PKG-INFO
+[0.687s] writing dependency_links to ../../../../build/obstacle_sim/obstacle_sim.egg-info/dependency_links.txt
+[0.687s] writing entry points to ../../../../build/obstacle_sim/obstacle_sim.egg-info/entry_points.txt
+[0.687s] writing requirements to ../../../../build/obstacle_sim/obstacle_sim.egg-info/requires.txt
+[0.688s] writing top-level names to ../../../../build/obstacle_sim/obstacle_sim.egg-info/top_level.txt
+[0.710s] reading manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[0.710s] writing manifest file '../../../../build/obstacle_sim/obstacle_sim.egg-info/SOURCES.txt'
+[0.711s] running build
+[0.711s] running build_py
+[0.711s] copying obstacle_sim/avoider_node.py -> /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim
+[0.711s] running install
+[0.715s] running install_lib
+[0.726s] copying /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build/lib/obstacle_sim/avoider_node.py -> /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim
+[0.726s] byte-compiling /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim/avoider_node.py to avoider_node.cpython-312.pyc
+[0.728s] running install_data
+[0.728s] running install_egg_info
+[0.740s] removing '/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info' (and everything under it)
+[0.740s] Copying ../../../../build/obstacle_sim/obstacle_sim.egg-info to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages/obstacle_sim-0.1.0-py3.12.egg-info
+[0.740s] running install_scripts
+[0.815s] Installing avoider_node script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.815s] Installing field_markers script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.815s] Installing gazebo_truth_tf script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.815s] Installing reset_robot script to /home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/obstacle_sim
+[0.815s] writing list of installed files to '/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log'
+[0.835s] Invoked command in '/home/setya1/Downloads/asv_ws/asv_ws/src/obstacle_auto_capture/src/obstacle_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/setya1/Downloads/asv_ws/asv_ws/install/obstacle_sim/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(venv-ardupilot) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../../build/obstacle_sim build --build-base /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/build install --record /home/setya1/Downloads/asv_ws/asv_ws/build/obstacle_sim/install.log --single-version-externally-managed install_data
