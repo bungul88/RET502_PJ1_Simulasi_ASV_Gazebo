@@ -67,7 +67,11 @@ class Params:
     expected_gates: int = 10
     min_gates_done: int = 6    # setelah >= ini gerbang terlewati dan tidak ada bola lagi -> fase KEMBALI
     finish_s: float = 1.5
-    tag_off: float = 0.10      # jarak samping saat melewati tag biru/hijau
+    tag_off: float = 0.14      # jarak pusat robot dari pusat box saat melewati sisi box
+    tag_half_width: float = 0.025   # setengah lebar box fisik (0.05 m)
+    robot_half_width: float = 0.029 # setengah lebar robot sampai sisi luar roda
+    tag_clearance: float = 0.03     # margin bebas tambahan dari collision box
+    tag_pass_ahead: float = 0.16    # jarak lewat sisi depan-belakang box sebelum lanjut stage
     tag_excl: float = 0.20     # blob 'bola' dalam radius ini dari kotak biru/hijau = kotak, bukan bola
     tag_gate: float = 0.30     # deteksi kotak hanya diterima bila dekat posisi petanya
     home_tol: float = 0.03     # toleransi jarak saat berhenti di kotak start
@@ -84,11 +88,15 @@ class Params:
     cap_settle: float = 0.6    # detik diam sebelum ambil gambar (gambar tidak goyang / delay motor)
     cap_timeout: float = 8.0   # gagal menghadap sebegitu lama -> capture saja
     path_look: float = 0.12    # jarak titik tuju di depan, sepanjang jalur hitam (fase pulang)
+    home_v_max: float = 0.05   # kecepatan maksimum pendekatan terakhir ke kotak start
+    home_align_tol: float = 0.55 # bila bearing lebih besar, putar di tempat dulu
+    home_w_min: float = 0.25   # kecepatan putar minimum saat menyelaraskan arah
     line_thr: int = 50         # piksel abu-abu < ini = garis hitam
     line_gate_acq: float = 0.17    # jarak maks titik gelap ke jalur peta saat pertama menemukan garis
     line_gate: float = 0.07        # setelah terkunci (garis tepi lapangan 13 cm dari jalur tidak ikut)
     line_gain: float = 0.3
     path_end: float = 0.25     # sisa jalur < ini -> pendekatan akhir ke kotak biru (visual)
+    use_line_correction: bool = False  # jalur pulang default berbasis peta/pose, tanpa marka lantai
 
 
 def ray_to_base(u, v, cam: Cam):
@@ -264,6 +272,7 @@ class Avoider:
         self.stage = "BLUE"
         self.passed_tags = []
         self.ret_target = None
+        self.tag_bypass = None   # waypoint aman untuk mengitari box 3D setelah capture
         self.captured = set()       # warna kotak yang sudah di-capture: 'blue', 'green'
         self.cap_phase = None       # None -> ALIGN -> SETTLE -> WAIT (-> capture_ack)
         self.cap_t0 = self.cap_t = 0.0
@@ -519,7 +528,8 @@ class Avoider:
         return v, w
 
     def wants_line(self):
-        return self.phase == "RETURN" and self.stage == "HOME" and self.path_s is not None
+        return (self.p.use_line_correction and self.phase == "RETURN"
+                and self.stage == "HOME" and self.path_s is not None)
 
     def _track_line(self, line, pose, hp):
         """Garis hitam terlihat kamera -> geser jalur peta supaya menempel (tahan drift odom)."""
@@ -576,6 +586,39 @@ class Avoider:
             self.capture_ack()
         return 0.0, 0.0, f"CAPTURE_{color}"
 
+    def _home_final_step(self, pose, balls=None):
+        """Pendekatan akhir ke pusat kotak start tanpa bergantung pada garis lantai.
+
+        Posisi `home` dari peta menjadi target absolut. Saat bearing masih besar,
+        robot harus berputar di tempat agar tidak membuat lintasan melengkung
+        keluar arena. Setelah sejajar, robot maju perlahan dan mengurangi
+        kecepatannya saat mendekati pusat target.
+        """
+        p = self.p
+        target_odom = self._hint("home")
+        if target_odom is None:
+            target_odom = self.start_xy
+        target = self.to_base(target_odom, pose)
+        dist = float(np.linalg.norm(target))
+        if dist <= p.home_tol:
+            self.done = True
+            return 0.0, 0.0, "DONE"
+
+        e = math.atan2(float(target[1]), float(target[0]))
+        if abs(e) > p.home_align_tol:
+            w = max(-p.w_max, min(p.w_max, p.kp * e))
+            if abs(w) < p.home_w_min:
+                w = math.copysign(p.home_w_min, e)
+            return 0.0, w, "HOME_FINAL"
+
+        target = self._repel(target, balls or [])
+        e = math.atan2(float(target[1]), float(target[0]))
+        w = max(-p.w_max, min(p.w_max, p.kp * e))
+        v = min(p.home_v_max, 0.35 * dist)
+        if abs(e) > 0.12:
+            v *= 0.5
+        return v, w, "HOME_FINAL"
+
     def _return_step(self, tags, pose, t, line=None, balls=None):
         """Biru: robot lewat di sisi KANAN tag (area kiri) / kiri (area kanan). Hijau: kebalikannya.
         Lalu menuju kotak biru start dan berhenti di tengahnya."""
@@ -594,13 +637,17 @@ class Avoider:
             k = kb if color == "blue" else -kb
             cands = self._gated_tags(tags, color, pose, color)
             hint = self._hint(color)
-            if cands:
+            if hint is not None:
+                # Box sekarang memiliki tinggi 3D. Pusat blob kamera berasal dari
+                # sisi/permukaan atas box, sedangkan _ground() menganggap z=0.
+                # Karena posisi box sudah diketahui dari layout, gunakan map sebagai
+                # target navigasi dan pakai cands hanya sebagai konfirmasi visual.
+                self.ret_target = dict(pos=hint.copy(), t=t)
+            elif cands:
                 pos = self.to_odom((cands[0].x, cands[0].y), pose)
                 if self.ret_target is not None:
                     pos = 0.5 * pos + 0.5 * self.ret_target["pos"]
                 self.ret_target = dict(pos=pos, t=t)
-            elif self.ret_target is None and hint is not None:
-                self.ret_target = dict(pos=hint.copy(), t=t)      # kamera belum lihat: pakai posisi peta
             elif self.ret_target is None or (hint is None and t - self.ret_target["t"] > p.memory_s):
                 self.ret_target = None
                 w = p.search_w * (1.0 if p.green_side == "right" else -1.0)
@@ -608,19 +655,58 @@ class Avoider:
             T = self.to_base(self.ret_target["pos"], pose)
             if color not in self.captured:                        # berhenti, hadap kotak, capture dulu
                 return self._capture_step(color, T, bool(cands), t)
-            if T[0] < -p.pass_x:                                  # sudah lewat tag
-                self.passed_tags.append(self.ret_target["pos"].copy())
+
+            # Setelah capture, buat jalur dua tahap: keluar dulu ke sisi box yang
+            # sudah di-inflate dengan footprint robot, kemudian lewati box sampai
+            # benar-benar berada di belakangnya. Ini mencegah diagonal langsung
+            # menuju target berikutnya memotong collision box.
+            center = self.ret_target["pos"]
+            if self.tag_bypass is None or self.tag_bypass["color"] != color:
+                approach = center - xy
+                n = float(np.linalg.norm(approach))
+                if n < 1e-6:
+                    approach = heading.copy()
+                    n = float(np.linalg.norm(approach))
+                approach /= n
+                left = np.array([-approach[1], approach[0]])
+                side = k * left
+                offset = max(p.tag_off, p.tag_half_width + p.robot_half_width + p.tag_clearance)
+                self.tag_bypass = {
+                    "color": color,
+                    "center": center.copy(),
+                    "approach": approach,
+                    "side": side,
+                    "offset": offset,
+                    "phase": "OFFSET",
+                }
+
+            bypass = self.tag_bypass
+            side_target = bypass["center"] + bypass["side"] * bypass["offset"]
+            if bypass["phase"] == "OFFSET":
+                P = self.to_base(side_target, pose)
+                if float(np.linalg.norm(P)) <= 0.035:
+                    bypass["phase"] = "CROSS"
+                else:
+                    v, w = self._pursuit(P, 0.7)
+                    return v, w, f"TAG_{color}_BYPASS"
+
+            # Target ini berada di sisi seberang box, tetap pada jarak lateral
+            # aman. Setelah tercapai box dianggap sudah dilewati.
+            cross_target = (bypass["center"] + bypass["approach"] * p.tag_pass_ahead
+                            + bypass["side"] * bypass["offset"])
+            P = self.to_base(cross_target, pose)
+            progress = float(np.dot(xy - bypass["center"], bypass["approach"]))
+            if progress >= p.tag_pass_ahead - 0.035 or float(np.linalg.norm(P)) <= 0.04:
+                self.passed_tags.append(bypass["center"].copy())
                 self.ret_target = None
+                self.tag_bypass = None
                 self.stage = "GREEN" if self.stage == "BLUE" else "HOME"
                 return 0.6 * p.v_max, 0.0, "RET_COAST"
-            dist = float(np.hypot(*T))
-            left = np.array([-T[1], T[0]]) / dist if dist >= 0.25 else np.array([0.0, 1.0])
-            P = T + k * p.tag_off * left
-            P[0] = max(P[0], 0.2)                                 # tag di samping -> terus maju, jangan berputar balik
             v, w = self._pursuit(P, 0.8)
-            return v, w, f"TAG_{color}"
+            return v, w, f"TAG_{color}_BYPASS"
 
-        # stage HOME: ikuti jalur hitam dari kotak hijau ke kotak biru start, lalu berhenti di tengahnya
+        # stage HOME: ikuti jalur virtual dari kotak hijau ke kotak biru start,
+        # lalu berhenti di tengahnya; marka lantai tidak diperlukan.
         cands = self._gated_tags(tags, "blue", pose, "home")
         if self.path_s is not None:
             hp = self.hints["home_path"]
@@ -637,15 +723,8 @@ class Avoider:
         if cands:                                                # pastikan tag start terlihat sebelum pendekatan pusat
             self.home_seen = True
         if cands or self.home_seen:
-            target = self.to_base(self.start_xy, pose)
-            if float(np.hypot(*target)) <= p.home_tol:
-                self.done = True
-                return 0.0, 0.0, "DONE"
-            target = self._repel(target, balls or [])
-            v, w = self._pursuit(target, 0.4)
-            state = "HOME_FINAL" if cands else "HOME_APPROACH"
-            return v, w, state
-        if self.path_s is not None:                              # kotak belum terlihat: odom + koreksi garis
+            return self._home_final_step(pose, balls)
+        if self.path_s is not None:                              # kotak belum terlihat: peta/pose
             home_b = self.to_base(self.start_xy, pose)
             if float(np.hypot(*home_b)) < p.home_tol:
                 w = p.search_w * (1.0 if p.green_side == "right" else -1.0)

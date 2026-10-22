@@ -22,7 +22,9 @@ class HomeFinishTest(unittest.TestCase):
 
         self.assertEqual(state, "HOME_FINAL")
         self.assertFalse(avoider.done)
-        self.assertGreater(v, 0.0)
+        # Saat bearing besar, pendekatan akhir harus menyelaraskan arah
+        # terlebih dahulu agar tidak membuat lintasan melengkung keluar arena.
+        self.assertEqual(v, 0.0)
         self.assertNotEqual(w, 0.0)
 
     def test_done_requires_visual_confirmation_at_home(self):
