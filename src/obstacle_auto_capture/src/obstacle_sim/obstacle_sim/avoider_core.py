@@ -294,6 +294,30 @@ class Avoider:
         self.capture_req = None
         self.cap_phase = None
 
+    def _start_straight_home_path(self, start_xy):
+        """Buat jalur pulang lurus dari titik aman setelah bypass box hijau.
+
+        `field_layout.home_path` berasal dari kurva marka lama. Setelah box hijau
+        dilewati, robot sudah berada di sisi aman sehingga jalur yang paling
+        sederhana dan tidak mengarah ke batas arena adalah garis lurus menuju
+        pusat box start.
+        """
+        if not self.hints:
+            return
+        target = self._hint("home")
+        if target is None:
+            target = self.start_xy
+        start = np.asarray(start_xy, float).copy()
+        target = np.asarray(target, float).copy()
+        dist = float(np.linalg.norm(target - start))
+        count = max(2, int(math.ceil(dist / 0.03)) + 1)
+        self.hints["home_path"] = np.linspace(start, target, count)
+        hp = self.hints["home_path"]
+        self.path_s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(hp, axis=0), axis=1))])
+        self.path_idx = 0
+        self.path_off = np.zeros(2)
+        self.line_lock = False
+
     # --- util frame
     @staticmethod
     def to_odom(pt, pose):
@@ -700,7 +724,12 @@ class Avoider:
                 self.passed_tags.append(bypass["center"].copy())
                 self.ret_target = None
                 self.tag_bypass = None
-                self.stage = "GREEN" if self.stage == "BLUE" else "HOME"
+                next_stage = "GREEN" if self.stage == "BLUE" else "HOME"
+                if next_stage == "HOME":
+                    # Setelah box hijau aman dilewati, ganti kurva marka lama
+                    # dengan jalur lurus dari posisi aktual robot ke start.
+                    self._start_straight_home_path(xy)
+                self.stage = next_stage
                 return 0.6 * p.v_max, 0.0, "RET_COAST"
             v, w = self._pursuit(P, 0.8)
             return v, w, f"TAG_{color}_BYPASS"
