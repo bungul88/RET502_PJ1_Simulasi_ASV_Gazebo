@@ -37,7 +37,7 @@ Visualization Manager:
       Name: Kamera
       Enabled: true
       Topic:
-        Value: /camera/image_raw
+        Value: /avoider/debug_image
       Reliability Policy: Best Effort
     - Class: rviz_default_plugins/Image
       Name: Capture kotak biru
