@@ -14,8 +14,6 @@ Folder kerja yang dipakai di sini adalah:
 
 ## Ringkasan kesesuaian dengan deskripsi awal
 
-Iya, isi project ini sesuai dengan yang disebutkan di awal:
-
 - Menggunakan ROS 2
 - Simulasi robot di Gazebo
 - Visualisasi di RViz2
@@ -24,13 +22,7 @@ Iya, isi project ini sesuai dengan yang disebutkan di awal:
 - Ada world SDF dan model robot URDF
 - Ada logic penghindaran rintangan / gate passing
 
-Namun, ini bukan project robot mobil yang umum lengkap dengan nav2, map server, atau AMCL. Struktur project lebih spesifik ke simulasi tugas robot penghindar rintangan berbasis kamera pada lapangan/gerbang tertentu.
-
-Secara umum, project ini lebih cocok disebut:
-
-- ROS 2 simulation package
-- Gazebo + RViz obstacle-avoidance demo
-- Autonomous box robot with vision
+Struktur project lebih spesifik ke simulasi tugas robot penghindar rintangan berbasis kamera pada lapangan/gerbang tertentu.
 
 ## Struktur utama file
 
@@ -386,9 +378,3 @@ Membuat marker visual lapangan di RViz.
   - OCR / map hints
   - jarak kamera terhadap lantai
   - kondisi pencahayaan untuk kamera Gazebo
-
-## Kesimpulan
-
-Project di folder `asv_ws` ini memang sesuai dengan simulasi robot autonomous mobile robot di Gazebo dengan ROS 2 dan RViz2. Struktur yang ada sudah cukup lengkap untuk representasi robot penghindar rintangan dengan visi kamera, dunia simulasi, robot URDF, bridge topic, dan node kontrol.
-
-Jika tujuan Anda adalah menjalankan simulasi robot autonomus di Gazebo, maka package `obstacle_sim` di folder `src/obstacle_auto_capture/src/obstacle_sim` adalah core project yang benar untuk dibangun dan diluncurkan.
